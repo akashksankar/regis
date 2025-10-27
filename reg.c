@@ -1,85 +1,189 @@
-#include <stdio.h>
-#include <stdlib.h>
+#include<stdio.h>
 
-struct Stack {
-    int* items;
-    int top;
-    int size;
-};
+#include<stdlib.h>
 
-void initStack(struct Stack* s, int size) {
-    s->items = (int*)malloc(size * sizeof(int));
-    s->top = -1;
-    s->size = size;
+#include<stdbool.h>
+
+#define MAX 100
+
+int stack[MAX];
+
+int top=-1,max=100;
+
+bool isFull()
+
+{
+
+if(top>max)
+
+return 1;
+
+else
+
+return 0;
+
 }
 
-int isEmpty(struct Stack* s) {
-    return s->top == -1;
+bool isEmpty()
+
+{
+
+if(top<-1)
+
+return -1;
+
+else
+
+return 0;
+
 }
 
-int isFull(struct Stack* s) {
-    return s->top == s->size - 1;
+void push() {
+
+int data;
+
+if(isFull()){
+
+printf("stack is full");
+
+return;
+
 }
 
-void push(struct Stack* s, int value) {
-    if (isFull(s)) {
-        printf("Stack is full! Cannot push %d\n", value);
-        return;
-    }
-    s->top++;
-    s->items[s->top] = value;
-    printf("Pushed %d\n", value);
+else{
+
+printf("enter the data");
+
+scanf("%d",&data);
+
+top++;
+
+stack[top]=data;
+
+printf("\n%d pushed to stack",data);
+
 }
 
-void pop(struct Stack* s) {
-    if (isEmpty(s)) {
-        printf("Stack is empty! Cannot pop\n");
-        return;
-    }
-    printf("Popped %d\n", s->items[s->top]);
-    s->top--;
 }
 
-void peek(struct Stack* s) {
-    if (isEmpty(s)) {
-        printf("Stack is empty! Cannot peek\n");
-        return;
-    }
-    printf("Top element is %d\n", s->items[s->top]);
+void pop()
+
+{
+
+if(isEmpty()){
+
+printf("stack is empty");
+
+return;
+
 }
 
-int main() {
-    int size, choice, value;
-    struct Stack s;
+else {
 
-    printf("Enter stack size: ");
-    scanf("%d", &size);
-    initStack(&s, size);
+printf("%d is deleted",stack[top]);
 
-    while (1) {
-        printf("\n1. Push\n2. Pop\n3. Peek\n4. Exit\n");
-        printf("Enter your choice: ");
-        scanf("%d", &choice);
+top--;
 
-        if (choice == 4) break;
+}
 
-        switch (choice) {
-            case 1:
-                printf("Enter value to push: ");
-                scanf("%d", &value);
-                push(&s, value);
-                break;
-            case 2:
-                pop(&s);
-                break;
-            case 3:
-                peek(&s);
-                break;
-            default:
-                printf("Invalid choice!\n");
-        }
-    }
+}
 
-    free(s.items);
-    return 0;
+void display()
+
+{
+
+if(isEmpty()) {
+
+    
+
+printf("stack is empty");
+
+return;
+
+}
+
+else {
+
+for(int i=0;i<=top;i++)
+
+{
+
+printf("\nstack[%d]=%d",i+1,stack[i]);
+
+}
+
+} }
+
+void peek() {
+
+if(isEmpty())
+
+{
+
+printf("stack is empty");
+
+return;
+
+}
+
+else{
+
+printf("top of the element is %d",stack[top]);
+
+}
+
+}
+
+int main()
+
+{
+
+int opt;
+
+while(opt)
+
+{
+
+printf("\n1)PUSH\n");
+
+printf("2)POP\n");
+
+printf("3)PEEK\n");
+
+printf("4)DISPLAY\n");
+
+printf("5)QUIET");
+
+printf("\nchoose your option : \n");
+
+scanf("%d",&opt);
+
+switch(opt)
+
+{
+
+case 1:push();
+
+break;
+
+case 2:pop();
+
+break;
+
+case 3:peek();
+
+break;
+
+case 4:display();
+
+break;
+
+case 5: exit(0);
+
+default: printf("invalid option\n");
+
+}
+
+}
+
 }
